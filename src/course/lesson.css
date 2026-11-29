@@ -30,32 +30,61 @@
   gap: 24px;
   justify-items: start;
 }
+/* Шаги урока: кружки с номерами, соединённые линией. */
 .c-lesson-steps {
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
+  align-items: flex-start;
+  flex-wrap: nowrap;
   margin: 0;
   padding: 0;
   list-style: none;
 }
-.c-lesson-steps button {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 8px;
-  min-height: 44px;
-  padding: 8px 16px;
-  border: 0;
-  border-radius: 999px;
+.c-lesson-steps li {
+  display: flex;
+  align-items: flex-start;
+}
+.c-lesson-steps li + li::before {
+  content: "";
+  flex: none;
+  width: 28px;
+  height: 2px;
+  margin: 16px 6px 0;
   background: var(--c-raised);
-  color: var(--c-text);
-  font: 500 15px var(--body);
+}
+.c-lesson-steps button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--c-muted, var(--c-text));
+  font: 500 14px var(--body);
   cursor: pointer;
 }
-.c-lesson-steps button:hover {
-  background: var(--c-raised-hover);
+.c-lesson-steps button:hover .c-lesson-step-dot {
+  border-color: var(--c-accent-text);
+  color: var(--c-accent-text);
 }
 .c-lesson-steps button:active {
   transform: translateY(1px);
+}
+.c-lesson-step-dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: 2px solid var(--c-raised);
+  border-radius: 50%;
+  background: var(--c-bg, transparent);
+  color: var(--c-accent-text);
+  font: 700 14px var(--body);
+}
+.c-lesson-step-label {
+  white-space: nowrap;
 }
 .c-lesson-step-num {
   font: 600 11px var(--c-mono);

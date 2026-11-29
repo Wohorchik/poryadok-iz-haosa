@@ -155,8 +155,8 @@ export function Lesson({
             {STEPS.map((step, stepIndex) => (
               <li key={step.id}>
                 <button type="button" onClick={() => scrollTo(step.id)}>
-                  <span className="c-lesson-step-num">Шаг {stepIndex + 1}</span>
-                  <span>{step.label}</span>
+                  <span className="c-lesson-step-dot" aria-hidden="true">{stepIndex + 1}</span>
+                  <span className="c-lesson-step-label">{step.label}</span>
                   {stepIndex === 2 && record.done ? <span className="c-ok-mark"> ✓</span> : null}
                 </button>
               </li>
