@@ -80,6 +80,23 @@ const SHAPES = {
 } as const;
 type ShapeKey = keyof typeof SHAPES;
 
+/** Контур фигуры в координатах квадрата: по нему видно, что именно считаем. */
+function ShapeOutline({ shape, size }: { shape: ShapeKey; size: number }) {
+  if (shape === 'circle') {
+    // Центр в левом нижнем углу квадрата, радиус 1 = сторона квадрата.
+    return <path d={`M 0 0 L 0 ${size} L ${size} ${size} A ${size} ${size} 0 0 0 0 0 Z`} className="c-shape-outline" />;
+  }
+  if (shape === 'tri') {
+    return <path d={`M 0 ${size} L ${size} ${size} L 0 0 Z`} className="c-shape-outline" />;
+  }
+  return (
+    <g className="c-shape-outline">
+      <circle cx={size / 2} cy={size / 2} r={size / 2} />
+      <circle cx={size / 2} cy={size / 2} r={size / 4} />
+    </g>
+  );
+}
+
 /** Площадь любой фигуры точками: нужно лишь уметь проверить, внутри ли точка. */
 export function ShapeAreaDemo() {
   const [shape, setShape] = useState<ShapeKey>('circle');
@@ -99,11 +116,17 @@ export function ShapeAreaDemo() {
         ))}
       </div>
       <div className="c-demo-split">
-        <svg viewBox={`0 0 ${size} ${size}`} className="c-square" role="img" aria-label={`${N} точек, внутри ${k}`}>
+        <svg viewBox={`0 0 ${size} ${size}`} className="c-square" role="img" aria-label={`Квадрат 1 на 1: ${N} точек, внутри фигуры ${k}`}>
           <rect x={0} y={0} width={size} height={size} className="c-square-bg" />
+          <ShapeOutline shape={shape} size={size} />
           {pts.slice(-3000).map(([x, y], i) => (
             <rect key={i} x={x * size - 1.5} y={(1 - y) * size - 1.5} width={3} height={3} className={S.inside(x, y) ? 'c-pt-in' : 'c-pt-out'} />
           ))}
+          {N === 0 ? (
+            <text x={14} y={size - 16} className="c-square-hint">
+              Нажмите «+100», чтобы бросить точки
+            </text>
+          ) : null}
         </svg>
         <div className="c-demo-body">
           <div className="c-actions">

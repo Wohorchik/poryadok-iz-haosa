@@ -94,7 +94,7 @@ export const lecture11: LectureSection[] = [
 ];
 
 export const reading11: Reading[] = [
-  { kind: 'Курс', title: 'Типы переменных, гистограммы и распределения (модуль 1)', source: KARPOV, href: 'https://stepik.org/course/76' },
+  { kind: 'Курс', title: 'Типы переменных, гистограммы и распределения (модуль 1)', source: KARPOV },
   { kind: 'Видео', title: 'Выборка, эмпирическая функция распределения, гистограмма', source: 'VK Education, курс «Математическая статистика»' },
   { kind: 'Интерактив', title: 'Seeing Theory', source: 'Brown University, визуальное введение в вероятность', href: 'https://seeing-theory.brown.edu/' },
 ];
@@ -174,7 +174,7 @@ export const lecture12: LectureSection[] = [
 
 export const reading12: Reading[] = [
   { kind: 'Видео', title: 'Меры центральной тенденции: среднее, медиана, мода', source: 'Khan Academy (на русском)', href: 'https://ru.khanacademy.org/' },
-  { kind: 'Курс', title: 'Меры центральной тенденции', source: KARPOV, href: 'https://stepik.org/course/76' },
+  { kind: 'Курс', title: 'Меры центральной тенденции', source: KARPOV },
   { kind: 'Книга', title: 'Статистика и котики, глава 2', source: 'В. Савельев' },
 ];
 
@@ -249,7 +249,7 @@ export const lecture13: LectureSection[] = [
 ];
 
 export const reading13: Reading[] = [
-  { kind: 'Курс', title: 'Меры изменчивости', source: KARPOV, href: 'https://stepik.org/course/76' },
+  { kind: 'Курс', title: 'Меры изменчивости', source: KARPOV },
   { kind: 'Видео', title: 'Дисперсия и стандартное отклонение', source: 'Khan Academy (на русском)', href: 'https://ru.khanacademy.org/' },
 ];
 
@@ -315,5 +315,5 @@ export const lecture14: LectureSection[] = [
 
 export const reading14: Reading[] = [
   { kind: 'Видео', title: 'Описательная статистика и устойчивые оценки', source: 'Computer Science Center (YouTube)' },
-  { kind: 'Курс', title: 'Квартили, распределения и графики (boxplot)', source: KARPOV, href: 'https://stepik.org/course/76' },
+  { kind: 'Курс', title: 'Квартили, распределения и графики (boxplot)', source: KARPOV },
 ];

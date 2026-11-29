@@ -248,5 +248,5 @@ export const lecture24: LectureSection[] = [
 
 export const reading24: Reading[] = [
   { kind: 'Видео', title: 'But what is the Central Limit Theorem?', source: B3, href: 'https://www.youtube.com/@3blue1brown' },
-  { kind: 'Курс', title: 'Нормальное распределение', source: KARPOV, href: 'https://stepik.org/course/76' },
+  { kind: 'Курс', title: 'Нормальное распределение', source: KARPOV },
 ];

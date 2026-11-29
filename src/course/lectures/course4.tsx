@@ -63,7 +63,7 @@ export const lecture41: LectureSection[] = [
 ];
 
 export const reading41: Reading[] = [
-  { kind: 'Курс', title: 'Доверительные интервалы', source: KARPOV, href: 'https://stepik.org/course/76' },
+  { kind: 'Курс', title: 'Доверительные интервалы', source: KARPOV },
   { kind: 'Видео', title: 'Математическая статистика: оценивание параметров', source: 'ВШЭ' },
 ];
 

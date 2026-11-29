@@ -1163,7 +1163,9 @@
   height: auto;
   border-radius: 12px;
 }
-.c-square-bg { fill: #101014; }
+.c-square-bg { fill: #17171f; stroke: #3a3a48; stroke-width: 1; }
+.c-shape-outline { fill: none; stroke: var(--c-theory); stroke-width: 2; stroke-dasharray: 6 4; }
+.c-square-hint { fill: #9a9aa8; font-size: 14px; }
 .c-pt-in { fill: var(--c-theory); }
 .c-pt-out { fill: #5a5a66; }
 @media (max-width: 720px) {
