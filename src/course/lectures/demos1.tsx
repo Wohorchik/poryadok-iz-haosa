@@ -44,8 +44,8 @@ export function FrequencyTableDemo() {
           <thead>
             <tr>
               <th scope="col">k</th>
-              <th scope="col">nₖ</th>
-              <th scope="col">wₖ = nₖ / N</th>
+              <th scope="col">n<sub>k</sub></th>
+              <th scope="col">w<sub>k</sub> = n<sub>k</sub> / N</th>
             </tr>
           </thead>
           <tbody>
@@ -74,7 +74,7 @@ export function FrequencyTableDemo() {
           items={n.map((c, k) => ({ label: k + 1, value: relative ? c / N : c, tone: 'accent' as const }))}
         />
       </div>
-      <p className="c-widget-note">Нажмите на любой результат — он увеличится на 1. Сумма nₖ всегда равна N, сумма wₖ — единице.</p>
+      <p className="c-widget-note">Нажмите на любой результат — он увеличится на 1. Сумма n<sub>k</sub> всегда равна N, сумма w<sub>k</sub> — единице.</p>
     </div>
   );
 }
@@ -161,7 +161,7 @@ export function MeanMedianDemo() {
           <dd>{N % 2 ? f(me) : `(${sorted[middle[0]].v} + ${sorted[middle[1]].v}) / 2 = ${f(me)}`}</dd>
         </div>
         <div className="c-readout-wide" style={{ gridColumn: '1 / -1' }}>
-          <dt>Отклонения от среднего xᵢ − x̄ и их сумма</dt>
+          <dt>Отклонения от среднего x<sub>i</sub> − x̄ и их сумма</dt>
           <dd className="c-dd-small">
             {deviations.map((d) => f(r2(d))).join(' + ')} = {f(r2(deviations.reduce((a, b) => a + b, 0)))}
           </dd>
@@ -232,9 +232,9 @@ export function SpreadTableDemo() {
       <table className="c-table">
         <thead>
           <tr>
-            <th scope="col">xᵢ (Б)</th>
-            <th scope="col">xᵢ − x̄</th>
-            <th scope="col">(xᵢ − x̄)²</th>
+            <th scope="col">x<sub>i</sub> (Б)</th>
+            <th scope="col">x<sub>i</sub> − x̄</th>
+            <th scope="col">(x<sub>i</sub> − x̄)<sup>2</sup></th>
           </tr>
         </thead>
         <tbody>

@@ -36,6 +36,7 @@ function Lecture({ sections }: { sections: LectureSection[] }) {
             {section.title}
           </h3>
           <div className="c-prose">{section.body}</div>
+          {section.formula ? <div className="c-lec-formula">{section.formula}</div> : null}
           {section.demo ? (
             <div className="c-demo">
               <p className="c-lecture-label">Попробуйте</p>

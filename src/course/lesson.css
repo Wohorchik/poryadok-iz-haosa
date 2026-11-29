@@ -820,6 +820,17 @@
 .c-example .c-lecture-label {
   color: var(--c-ok);
 }
+.c-lec-formula {
+  margin: 14px 0 18px;
+  padding: 14px 18px;
+  border-radius: 12px;
+  background: #15151d;
+  border: 1px solid #2c2c3a;
+  font-size: 1.25em;
+  line-height: 1.6;
+  text-align: center;
+  overflow-x: auto;
+}
 .c-pitfall {
   background: #1d1517;
   border-left: 4px solid var(--c-bad);

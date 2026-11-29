@@ -39,6 +39,8 @@ export interface LectureSection {
   demo?: ReactNode;
   example?: ReactNode;
   pitfall?: ReactNode;
+  /** Ключевая формула раздела: выводится отдельным крупным блоком после текста. */
+  formula?: ReactNode;
 }
 
 export interface Reading {

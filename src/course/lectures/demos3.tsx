@@ -98,7 +98,7 @@ export function ErrorBudgetDemo() {
           <dd>p ± {f(r3(2 * sigma))}</dd>
         </div>
         <div className="c-readout-wide" style={{ gridColumn: '1 / -1' }}>
-          <dt>Неравенство Чебышёва: P(|w − p| ≥ 0,05) ≤ p(1 − p) / (n · 0,05²)</dt>
+          <dt>Неравенство Чебышёва: P(|w − p| ≥ 0,05) ≤ p(1 − p) / (n · 0,05<sup>2</sup>)</dt>
           <dd>≤ {f(r3(cheb))}</dd>
         </div>
       </dl>
@@ -239,11 +239,11 @@ export function DiceSumDemo() {
       />
       <dl className="c-readout">
         <div>
-          <dt>E(Sₙ) = nμ</dt>
+          <dt>E(S<sub>n</sub>) = nμ</dt>
           <dd>{f(r2(mean))}</dd>
         </div>
         <div>
-          <dt>D(Sₙ) = nσ²</dt>
+          <dt>D(S<sub>n</sub>) = nσ<sup>2</sup></dt>
           <dd>{f(r2(variance))}</dd>
         </div>
       </dl>
