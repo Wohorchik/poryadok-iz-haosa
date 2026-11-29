@@ -50,6 +50,7 @@ export function CoinRunDemo() {
           </span>
         ))}
       </div>
+      {n === 0 ? <p className="c-widget-note">Бросьте монетку или нажмите «+100»: до первого броска таблица пустая.</p> : null}
       <dl className="c-readout">
         <div>
           <dt>Бросков n</dt>
