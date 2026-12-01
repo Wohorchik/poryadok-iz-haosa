@@ -2,10 +2,12 @@ import { useState } from 'react';
 import type { StorageLike } from '../lib/study';
 import { Art } from './Art';
 import { Accent } from './Catalog';
+import type { QuizQuestion } from './math';
 import { Quiz } from './Quiz';
 import { type LessonRecord, readRecord, writeRecord } from './progress';
 import { answerResetNeeded, lessonHash, summaryHash } from './routing';
 import type { CourseDef, LectureSection, LessonDef } from './types';
+import { EXTRA_QUIZZES } from './extraQuizzes';
 
 const STEPS = [
   { id: 'lesson-idea', label: 'Лекция' },
@@ -13,6 +15,25 @@ const STEPS = [
   { id: 'lesson-check', label: 'Вопрос' },
   { id: 'lesson-next', label: 'Дальше' },
 ];
+
+/** Дополнительный вопрос шага 3: проверка и разбор, ответ не сохраняется между визитами. */
+function ExtraQuizItem({ question, number, total }: { question: QuizQuestion; number: number; total: number }) {
+  const [option, setOption] = useState<number | null>(null);
+  const [checked, setChecked] = useState(false);
+  return (
+    <div className="c-extra-quiz">
+      <p className="c-lecture-label">Вопрос {number} из {total}</p>
+      <Quiz
+        question={question}
+        option={option}
+        checked={checked}
+        onPick={(index) => { setOption(index); setChecked(false); }}
+        onCheck={() => setChecked(true)}
+        emptyHint=""
+      />
+    </div>
+  );
+}
 
 /** Лекция: разделы по порядку, у каждого — текст, мини-опыт, пример и типичная ошибка. */
 function Lecture({ sections }: { sections: LectureSection[] }) {
@@ -230,6 +251,7 @@ export function Lesson({
             <h2 className="c-title c-title--md" id="lesson-check-title">
               Проверь себя
             </h2>
+            {EXTRA_QUIZZES[lesson.id]?.length ? <p className="c-lecture-label">Вопрос 1 из {EXTRA_QUIZZES[lesson.id].length + 1}</p> : null}
             <Quiz
               question={question}
               option={record.option}
@@ -238,6 +260,9 @@ export function Lesson({
               onCheck={() => update({ checked: true, done: record.done || record.option === question?.correct })}
               emptyHint="Сначала проведите опыт: вопрос строится по вашим данным."
             />
+            {(EXTRA_QUIZZES[lesson.id] ?? []).map((extra, i, all) => (
+              <ExtraQuizItem key={i} question={extra} number={i + 2} total={all.length + 1} />
+            ))}
           </section>
 
           <section id="lesson-next" className="c-block c-block--next" aria-labelledby="lesson-next-title">
